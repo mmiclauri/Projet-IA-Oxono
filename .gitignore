@@ -40,6 +40,8 @@ pygame_cache/
 replay/
 replays/
 game_logs/
+logs/
+logs/test_summary.txt
 
 # Testing and coverage
 .pytest_cache/
@@ -51,3 +53,6 @@ htmlcov/
 .env
 .env.local
 *.pem
+
+# Documents
+*.pdf
