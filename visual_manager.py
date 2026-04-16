@@ -18,9 +18,10 @@ def truncate(f, n):
     return math.floor(f * 10 ** n) / 10 ** n
 
 class VisualManager:
-    def __init__(self, agent_files, time_limit=300, path_to_file=None):
+    def __init__(self, agent_files, time_limit=300, path_to_file=None, delay=0.0):
         self.agent_files = agent_files
         self.time_limit = time_limit
+        self.delay = delay
 
         for agent_file in self.agent_files:
             if agent_file != "human" and find_agent_class(agent_file) is None:
@@ -348,6 +349,9 @@ class VisualManager:
         self._turn_start_time = None
         self._turn_start_remaining = None
 
+        if self.delay > 0:
+            time.sleep(self.delay)
+
         if self.path:
             with self.path.open("a", encoding="utf-8") as f:
                 f.write(f"{action}, {self.remaining_times[current]}\n")
@@ -385,6 +389,7 @@ if __name__ == "__main__":
         -l  FILE        Path to a log file where the game will be recorded.
                         If omitted, no log is written.
         -t  SECONDS     Time limit per player in seconds. Default: 300.
+        --delay FLOAT   Delay between turns in seconds. Default: 0.
 
     Controls (human player)
     -----------------------
@@ -410,6 +415,7 @@ if __name__ == "__main__":
     parser.add_argument("-p1", type=str, default="random_agent.py", help="Second player file (default: random_agent.py)")
     parser.add_argument("-l", type=str, default=None, metavar="LOG_DIR", help="Log file (default: no logging)")
     parser.add_argument("-t", type=int, default=300, help="Time limit for each player (default: 300 seconds)")
+    parser.add_argument("--delay", type=float, default=0.0, help="Delay between turns in seconds")
     args = parser.parse_args()
 
     VisualManager(agent_files=[args.p0, args.p1], time_limit=args.t, path_to_file=args.l)

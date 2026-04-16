@@ -1,0 +1,100 @@
+
+=== Temporary results over 1 game(s) ===
+  agent.py             wins:    1  (100.0%)
+  baseline_ab.py       wins:    0  (0.0%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 2 game(s) ===
+  agent.py             wins:    2  (100.0%)
+  baseline_ab.py       wins:    0  (0.0%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 3 game(s) ===
+  agent.py             wins:    3  (100.0%)
+  baseline_ab.py       wins:    0  (0.0%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 4 game(s) ===
+  agent.py             wins:    4  (100.0%)
+  baseline_ab.py       wins:    0  (0.0%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 5 game(s) ===
+  agent.py             wins:    5  (100.0%)
+  baseline_ab.py       wins:    0  (0.0%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 6 game(s) ===
+  agent.py             wins:    6  (100.0%)
+  baseline_ab.py       wins:    0  (0.0%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 7 game(s) ===
+  agent.py             wins:    7  (100.0%)
+  baseline_ab.py       wins:    0  (0.0%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 8 game(s) ===
+  agent.py             wins:    8  (100.0%)
+  baseline_ab.py       wins:    0  (0.0%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 9 game(s) ===
+  agent.py             wins:    9  (100.0%)
+  baseline_ab.py       wins:    0  (0.0%)
+  Draws:                        0  (0.0%)
+
+=== Results over 10 game(s) ===
+  agent.py             wins:   10  (100.0%)
+  baseline_ab.py       wins:    0  (0.0%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 1 game(s) ===
+  baseline_ab.py       wins:    0  (0.0%)
+  agent.py             wins:    1  (100.0%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 2 game(s) ===
+  baseline_ab.py       wins:    0  (0.0%)
+  agent.py             wins:    2  (100.0%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 3 game(s) ===
+  baseline_ab.py       wins:    0  (0.0%)
+  agent.py             wins:    3  (100.0%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 4 game(s) ===
+  baseline_ab.py       wins:    0  (0.0%)
+  agent.py             wins:    4  (100.0%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 5 game(s) ===
+  baseline_ab.py       wins:    0  (0.0%)
+  agent.py             wins:    5  (100.0%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 6 game(s) ===
+  baseline_ab.py       wins:    0  (0.0%)
+  agent.py             wins:    6  (100.0%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 7 game(s) ===
+  baseline_ab.py       wins:    0  (0.0%)
+  agent.py             wins:    7  (100.0%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 8 game(s) ===
+  baseline_ab.py       wins:    0  (0.0%)
+  agent.py             wins:    8  (100.0%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 9 game(s) ===
+  baseline_ab.py       wins:    0  (0.0%)
+  agent.py             wins:    9  (100.0%)
+  Draws:                        0  (0.0%)
+
+=== Results over 10 game(s) ===
+  baseline_ab.py       wins:    0  (0.0%)
+  agent.py             wins:   10  (100.0%)
+  Draws:                        0  (0.0%)

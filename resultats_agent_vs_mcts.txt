@@ -1,0 +1,100 @@
+
+=== Temporary results over 1 game(s) ===
+  agent.py             wins:    0  (0.0%)
+  baseline_mcts.py     wins:    1  (100.0%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 2 game(s) ===
+  agent.py             wins:    1  (50.0%)
+  baseline_mcts.py     wins:    1  (50.0%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 3 game(s) ===
+  agent.py             wins:    2  (66.7%)
+  baseline_mcts.py     wins:    1  (33.3%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 4 game(s) ===
+  agent.py             wins:    2  (50.0%)
+  baseline_mcts.py     wins:    2  (50.0%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 5 game(s) ===
+  agent.py             wins:    3  (60.0%)
+  baseline_mcts.py     wins:    2  (40.0%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 6 game(s) ===
+  agent.py             wins:    4  (66.7%)
+  baseline_mcts.py     wins:    2  (33.3%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 7 game(s) ===
+  agent.py             wins:    5  (71.4%)
+  baseline_mcts.py     wins:    2  (28.6%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 8 game(s) ===
+  agent.py             wins:    6  (75.0%)
+  baseline_mcts.py     wins:    2  (25.0%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 9 game(s) ===
+  agent.py             wins:    7  (77.8%)
+  baseline_mcts.py     wins:    2  (22.2%)
+  Draws:                        0  (0.0%)
+
+=== Results over 10 game(s) ===
+  agent.py             wins:    8  (80.0%)
+  baseline_mcts.py     wins:    2  (20.0%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 1 game(s) ===
+  baseline_mcts.py     wins:    0  (0.0%)
+  agent.py             wins:    1  (100.0%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 2 game(s) ===
+  baseline_mcts.py     wins:    0  (0.0%)
+  agent.py             wins:    2  (100.0%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 3 game(s) ===
+  baseline_mcts.py     wins:    0  (0.0%)
+  agent.py             wins:    3  (100.0%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 4 game(s) ===
+  baseline_mcts.py     wins:    0  (0.0%)
+  agent.py             wins:    4  (100.0%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 5 game(s) ===
+  baseline_mcts.py     wins:    0  (0.0%)
+  agent.py             wins:    5  (100.0%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 6 game(s) ===
+  baseline_mcts.py     wins:    1  (16.7%)
+  agent.py             wins:    5  (83.3%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 7 game(s) ===
+  baseline_mcts.py     wins:    1  (14.3%)
+  agent.py             wins:    6  (85.7%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 8 game(s) ===
+  baseline_mcts.py     wins:    1  (12.5%)
+  agent.py             wins:    7  (87.5%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 9 game(s) ===
+  baseline_mcts.py     wins:    1  (11.1%)
+  agent.py             wins:    8  (88.9%)
+  Draws:                        0  (0.0%)
+
+=== Results over 10 game(s) ===
+  baseline_mcts.py     wins:    2  (20.0%)
+  agent.py             wins:    8  (80.0%)
+  Draws:                        0  (0.0%)
