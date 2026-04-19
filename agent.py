@@ -1,23 +1,68 @@
 import math
 import sys
 import time
-
 from oxono import Game
+
+class Agent:
+    """
+    Abstract base class that every agent must extend.
+
+    To implement your own agent, create a new class that inherits from Agent
+    and overrides the act() method.
+
+    Attributes
+    ----------
+    player : int
+        The index assigned to this agent for the current game (0 or 1).
+    """
+
+    def __init__(self, player):
+        """
+        Initialise the agent.
+
+        This constructor is called once before the game starts. You may override
+        it to set up any data structures or models your agent needs, as long as
+        you call super().__init__(player) first and your constructor expect only
+        the player parameter.
+
+        Parameters
+        ----------
+        player : int
+            The index assigned to this agent for the current game (0 or 1).
+        """
+        self.player = player
+
+    def act(self, state, remaining_time):
+        """
+        Choose and return an action for the current turn.
+
+        This method is called once per turn and must return a legal action
+        before remaining_time runs out. If it raises an exception, returns an
+        illegal action, or exceeds the time limit, the game is lost.
+
+        Parameters
+        ----------
+        state : State
+            The current game state.
+        remaining_time : float
+            Total seconds remaining on your clock for the rest of the game.
+
+        Returns
+        -------
+        tuple
+            A legal action. Must be present in Game.actions(state).
+        """
+        raise NotImplementedError
 
 
 _existing_agent_module = sys.modules.get('agent')
 if _existing_agent_module is not None and hasattr(_existing_agent_module, 'Agent'):
-    Agent = _existing_agent_module.Agent
+    _MANAGER_AGENT_BASE = _existing_agent_module.Agent
 else:
-    class Agent:
-        def __init__(self, player):
-            self.player = player
-
-        def act(self, state, remaining_time):
-            raise NotImplementedError
+    _MANAGER_AGENT_BASE = Agent
 
 
-class BestAgent(Agent):
+class BestAgent(_MANAGER_AGENT_BASE):
     """
     Competitive Oxono agent using iterative-deepening alpha-beta with:
     - Transposition table (TT) with exact/lower/upper bounds
@@ -69,21 +114,26 @@ class BestAgent(Agent):
             self._last_best = winning
             return winning
 
-        # 2. Block opponent's immediate win (play any move that prevents it)
-        blocking = self._find_blocking_action(state, actions)
+        # 2. If opponent has immediate winning threats, restrict to blockers.
+        blocking_actions = self._find_blocking_actions(state, actions)
+        candidate_actions = actions
+        if blocking_actions is not None:
+            if blocking_actions:
+                candidate_actions = blocking_actions
+            else:
+                # No move can stop the loss; keep legal moves and rely on search.
+                candidate_actions = actions
 
         move_budget = self._compute_budget(remaining_time)
         self._deadline = time.perf_counter() + move_budget
 
-        # Start with the blocking move or last best as the default
-        if blocking is not None:
-            best_action = blocking
-        elif self._last_best in actions:
+        # Start from previous PV if still legal among candidates.
+        if self._last_best in candidate_actions:
             best_action = self._last_best
         else:
-            best_action = actions[0]
+            best_action = candidate_actions[0]
 
-        ordered_root = self._order_root(state, actions, best_action)
+        ordered_root = self._order_root(state, candidate_actions, best_action)
 
         depth = 1
         while True:
@@ -92,7 +142,7 @@ class BestAgent(Agent):
                 if action is not None:
                     best_action = action
                     self._last_best = action
-                    ordered_root = self._order_root(state, actions, action)
+                    ordered_root = self._order_root(state, candidate_actions, action)
                 depth += 1
                 if score >= self.WIN_SCORE // 2:
                     break
@@ -133,36 +183,55 @@ class BestAgent(Agent):
                 return action
         return None
 
-    def _find_blocking_action(self, state, actions):
+    def _find_blocking_actions(self, state, actions):
         """
-        Return any action that prevents the opponent from winning next move.
-        If we find the opponent has a forced win, return our first legal move
-        (we'll lose anyway, but at least we don't crash). If no threat exists
-        return None.
+        Return list of actions that prevent all opponent immediate wins.
+
+        Returns
+        -------
+        list | None
+            - None: opponent has no immediate winning move.
+            - []: opponent has at least one immediate winning move and none of
+              our legal actions can block all such wins.
+            - [actions...]: legal blocking actions.
         """
         op = 1 - self.player
         # Simulate opponent's turn
         op_state = state.copy()
         op_state.current_player = op
         op_actions = list(Game.actions(op_state))
+
+        immediate_threats = []
         for op_action in op_actions:
             nxt = op_state.copy()
             Game.apply(nxt, op_action)
             if Game.is_terminal(nxt) and Game.utility(nxt, op) > 0:
-                # Opponent has a winning move — find one of ours that blocks it
-                # (i.e. after our move, that specific op_action is no longer winning)
-                for action in actions:
-                    my_nxt = state.copy()
-                    Game.apply(my_nxt, action)
-                    # Check if op's threat still exists after our move
-                    if op_action in Game.actions(my_nxt):
-                        check = my_nxt.copy()
-                        Game.apply(check, op_action)
-                        if Game.is_terminal(check) and Game.utility(check, op) > 0:
-                            continue  # This action doesn't block
-                    return action  # This action blocks (or removes the threat)
-                return actions[0]  # Can't block, return anything
-        return None
+                immediate_threats.append(op_action)
+
+        if not immediate_threats:
+            return None
+
+        blockers = []
+        for action in actions:
+            my_nxt = state.copy()
+            Game.apply(my_nxt, action)
+            legal_after = set(Game.actions(my_nxt))
+
+            safe = True
+            for op_action in immediate_threats:
+                # If threat move is no longer legal, this specific threat is blocked.
+                if op_action not in legal_after:
+                    continue
+                check = my_nxt.copy()
+                Game.apply(check, op_action)
+                if Game.is_terminal(check) and Game.utility(check, op) > 0:
+                    safe = False
+                    break
+
+            if safe:
+                blockers.append(action)
+
+        return blockers
 
     # ------------------------------------------------------------------
     # State hashing

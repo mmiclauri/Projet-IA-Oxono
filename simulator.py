@@ -126,6 +126,57 @@ class AgentSimulator:
 
         return {"winner": winner, "result": result, "turns": turns}
 
+    def run_matchup(self, games: int = 20, swap_sides: bool = True):
+        """
+        Run multiple games and aggregate win/draw statistics.
+
+        Parameters
+        ----------
+        games : int
+            Number of games to run.
+        swap_sides : bool
+            Alternate which file plays P0/P1 to reduce first-player bias.
+        """
+        stats = {
+            "games": games,
+            "wins_agent0": 0,
+            "wins_agent1": 0,
+            "draws": 0,
+            "as_p0": 0,
+            "as_p1": 0,
+        }
+
+        for i in range(games):
+            if swap_sides and (i % 2 == 1):
+                p0, p1 = self.agent_files[1], self.agent_files[0]
+                agent0_is_p0 = False
+            else:
+                p0, p1 = self.agent_files[0], self.agent_files[1]
+                agent0_is_p0 = True
+
+            manager = Manager(agent_files=[p0, p1], time_limit=self.time_limit)
+            result = manager.play(path_to_file=None)
+
+            winner = None
+            if result == (1, -1):
+                winner = 0
+            elif result == (-1, 1):
+                winner = 1
+
+            if winner is None:
+                stats["draws"] += 1
+            elif (winner == 0 and agent0_is_p0) or (winner == 1 and not agent0_is_p0):
+                stats["wins_agent0"] += 1
+            else:
+                stats["wins_agent1"] += 1
+
+            if agent0_is_p0:
+                stats["as_p0"] += 1
+            else:
+                stats["as_p1"] += 1
+
+        return stats
+
 
 def _print_summary(agent_p0: str, agent_p1: str, summary: dict):
     winner = summary["winner"]
@@ -144,25 +195,46 @@ def _print_summary(agent_p0: str, agent_p1: str, summary: dict):
         print(f"Turns: {turns}")
 
 
+def _print_matchup(agent_0: str, agent_1: str, stats: dict):
+    games = stats["games"]
+    w0 = stats["wins_agent0"]
+    w1 = stats["wins_agent1"]
+    d = stats["draws"]
+
+    print("\n=== Matchup Result ===")
+    print(f"Agent A: {agent_0}")
+    print(f"Agent B: {agent_1}")
+    print(f"Games: {games}")
+    print(f"Wins A: {w0} ({100.0 * w0 / games:.1f}%)")
+    print(f"Wins B: {w1} ({100.0 * w1 / games:.1f}%)")
+    print(f"Draws : {d} ({100.0 * d / games:.1f}%)")
+    print(f"A played as P0: {stats['as_p0']} | as P1: {stats['as_p1']}")
+
+
 def main():
-    parser = argparse.ArgumentParser(description="Run Oxono simulations with realtime or summary mode")
-    parser.add_argument("--mode", choices=["realtime", "summary"], default="summary")
+    parser = argparse.ArgumentParser(description="Run Oxono simulations with realtime, summary, or matchup mode")
+    parser.add_argument("--mode", choices=["realtime", "summary", "matchup"], default="summary")
     parser.add_argument("--p0", type=str, default="agent.py", help="Player 0 file")
     parser.add_argument("--p1", type=str, default="random_agent.py", help="Player 1 file")
     parser.add_argument("--time", type=int, default=300, help="Time limit per player")
     parser.add_argument("--delay", type=float, default=1.0, help="Delay between moves in realtime mode")
     parser.add_argument("--quiet", action="store_true", help="Hide per-turn actions in realtime mode")
     parser.add_argument("--log", type=str, default=None, help="Optional path to save manager-compatible game log")
+    parser.add_argument("--games", type=int, default=20, help="Number of games in matchup mode")
+    parser.add_argument("--no-swap", action="store_true", help="Disable side swapping in matchup mode")
     args = parser.parse_args()
 
     simulator = AgentSimulator(args.p0, args.p1, time_limit=args.time)
 
     if args.mode == "realtime":
         summary = simulator.run_realtime(delay_seconds=args.delay, show_actions=not args.quiet)
-    else:
+        _print_summary(args.p0, args.p1, summary)
+    elif args.mode == "summary":
         summary = simulator.run_summary(log_path=args.log)
-
-    _print_summary(args.p0, args.p1, summary)
+        _print_summary(args.p0, args.p1, summary)
+    else:
+        stats = simulator.run_matchup(games=max(1, args.games), swap_sides=not args.no_swap)
+        _print_matchup(args.p0, args.p1, stats)
 
 
 if __name__ == "__main__":
