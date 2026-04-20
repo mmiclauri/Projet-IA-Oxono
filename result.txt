@@ -1,0 +1,220 @@
+
+=== Temporary results over 1 game(s) ===
+  baseline_ab.py       wins:    1  (100.0%)
+  baseline_mcts.py     wins:    0  (0.0%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 2 game(s) ===
+  baseline_ab.py       wins:    1  (50.0%)
+  baseline_mcts.py     wins:    1  (50.0%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 3 game(s) ===
+  baseline_ab.py       wins:    1  (33.3%)
+  baseline_mcts.py     wins:    2  (66.7%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 4 game(s) ===
+  baseline_ab.py       wins:    1  (25.0%)
+  baseline_mcts.py     wins:    3  (75.0%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 5 game(s) ===
+  baseline_ab.py       wins:    1  (20.0%)
+  baseline_mcts.py     wins:    4  (80.0%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 6 game(s) ===
+  baseline_ab.py       wins:    1  (16.7%)
+  baseline_mcts.py     wins:    5  (83.3%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 7 game(s) ===
+  baseline_ab.py       wins:    1  (14.3%)
+  baseline_mcts.py     wins:    6  (85.7%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 8 game(s) ===
+  baseline_ab.py       wins:    1  (12.5%)
+  baseline_mcts.py     wins:    7  (87.5%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 9 game(s) ===
+  baseline_ab.py       wins:    1  (11.1%)
+  baseline_mcts.py     wins:    8  (88.9%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 10 game(s) ===
+  baseline_ab.py       wins:    2  (20.0%)
+  baseline_mcts.py     wins:    8  (80.0%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 11 game(s) ===
+  baseline_ab.py       wins:    2  (18.2%)
+  baseline_mcts.py     wins:    9  (81.8%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 12 game(s) ===
+  baseline_ab.py       wins:    2  (16.7%)
+  baseline_mcts.py     wins:   10  (83.3%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 13 game(s) ===
+  baseline_ab.py       wins:    2  (15.4%)
+  baseline_mcts.py     wins:   11  (84.6%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 14 game(s) ===
+  baseline_ab.py       wins:    2  (14.3%)
+  baseline_mcts.py     wins:   12  (85.7%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 15 game(s) ===
+  baseline_ab.py       wins:    2  (13.3%)
+  baseline_mcts.py     wins:   13  (86.7%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 16 game(s) ===
+  baseline_ab.py       wins:    2  (12.5%)
+  baseline_mcts.py     wins:   14  (87.5%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 17 game(s) ===
+  baseline_ab.py       wins:    2  (11.8%)
+  baseline_mcts.py     wins:   15  (88.2%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 18 game(s) ===
+  baseline_ab.py       wins:    2  (11.1%)
+  baseline_mcts.py     wins:   16  (88.9%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 19 game(s) ===
+  baseline_ab.py       wins:    2  (10.5%)
+  baseline_mcts.py     wins:   17  (89.5%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 20 game(s) ===
+  baseline_ab.py       wins:    2  (10.0%)
+  baseline_mcts.py     wins:   18  (90.0%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 21 game(s) ===
+  baseline_ab.py       wins:    2  (9.5%)
+  baseline_mcts.py     wins:   19  (90.5%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 22 game(s) ===
+  baseline_ab.py       wins:    2  (9.1%)
+  baseline_mcts.py     wins:   20  (90.9%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 23 game(s) ===
+  baseline_ab.py       wins:    2  (8.7%)
+  baseline_mcts.py     wins:   21  (91.3%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 24 game(s) ===
+  baseline_ab.py       wins:    2  (8.3%)
+  baseline_mcts.py     wins:   22  (91.7%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 25 game(s) ===
+  baseline_ab.py       wins:    3  (12.0%)
+  baseline_mcts.py     wins:   22  (88.0%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 26 game(s) ===
+  baseline_ab.py       wins:    3  (11.5%)
+  baseline_mcts.py     wins:   23  (88.5%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 27 game(s) ===
+  baseline_ab.py       wins:    3  (11.1%)
+  baseline_mcts.py     wins:   24  (88.9%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 28 game(s) ===
+  baseline_ab.py       wins:    3  (10.7%)
+  baseline_mcts.py     wins:   25  (89.3%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 29 game(s) ===
+  baseline_ab.py       wins:    3  (10.3%)
+  baseline_mcts.py     wins:   26  (89.7%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 30 game(s) ===
+  baseline_ab.py       wins:    3  (10.0%)
+  baseline_mcts.py     wins:   27  (90.0%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 31 game(s) ===
+  baseline_ab.py       wins:    4  (12.9%)
+  baseline_mcts.py     wins:   27  (87.1%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 32 game(s) ===
+  baseline_ab.py       wins:    4  (12.5%)
+  baseline_mcts.py     wins:   28  (87.5%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 33 game(s) ===
+  baseline_ab.py       wins:    5  (15.2%)
+  baseline_mcts.py     wins:   28  (84.8%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 34 game(s) ===
+  baseline_ab.py       wins:    5  (14.7%)
+  baseline_mcts.py     wins:   29  (85.3%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 35 game(s) ===
+  baseline_ab.py       wins:    5  (14.3%)
+  baseline_mcts.py     wins:   30  (85.7%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 36 game(s) ===
+  baseline_ab.py       wins:    5  (13.9%)
+  baseline_mcts.py     wins:   31  (86.1%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 37 game(s) ===
+  baseline_ab.py       wins:    5  (13.5%)
+  baseline_mcts.py     wins:   32  (86.5%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 38 game(s) ===
+  baseline_ab.py       wins:    5  (13.2%)
+  baseline_mcts.py     wins:   33  (86.8%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 39 game(s) ===
+  baseline_ab.py       wins:    5  (12.8%)
+  baseline_mcts.py     wins:   34  (87.2%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 40 game(s) ===
+  baseline_ab.py       wins:    5  (12.5%)
+  baseline_mcts.py     wins:   35  (87.5%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 41 game(s) ===
+  baseline_ab.py       wins:    5  (12.2%)
+  baseline_mcts.py     wins:   36  (87.8%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 42 game(s) ===
+  baseline_ab.py       wins:    5  (11.9%)
+  baseline_mcts.py     wins:   37  (88.1%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 43 game(s) ===
+  baseline_ab.py       wins:    5  (11.6%)
+  baseline_mcts.py     wins:   38  (88.4%)
+  Draws:                        0  (0.0%)
+
+=== Temporary results over 44 game(s) ===
+  baseline_ab.py       wins:    6  (13.6%)
+  baseline_mcts.py     wins:   38  (86.4%)
+  Draws:                        0  (0.0%)
